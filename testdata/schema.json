@@ -1,0 +1,47 @@
+{
+  "package": "testdata",
+  "imports": ["context", "encoding/json"],
+  "interfaces": [
+    {
+      "name": "Runner",
+      "methods": [
+        { "name": "Run", "params": ["context.Context"], "returns": ["error"] }
+      ]
+    }
+  ],
+  "structs": [
+    {
+      "name": "SimpleDTO",
+      "comment": "SimpleDTO is a standard struct with no GoBoilr magic.",
+      "fields": [
+        { "name": "ID", "type": "string", "json_name": "id" },
+        { "name": "Count", "type": "int", "json_name": "count" }
+      ]
+    },
+    {
+      "name": "LogicStruct",
+      "comment": "LogicStruct uses GoBoilr features.",
+      "goboilr_constructor": true,
+      "embed": ["SimpleDTO"],
+      "fields": [
+        { 
+            "name": "Secret", 
+            "type": "string", 
+            "json_name": "secret", 
+            "goboilr": ["get", "set"] 
+        },
+        { 
+            "name": "Config", 
+            "type": "json.RawMessage", 
+            "json_name": "config", 
+            "goboilr": ["get"] 
+        },
+        { 
+            "name": "PublicField", 
+            "type": "bool", 
+            "json_name": "public_field"
+        }
+      ]
+    }
+  ]
+}
