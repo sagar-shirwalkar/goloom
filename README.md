@@ -1,7 +1,12 @@
 # GoLoom
 
-![Go Version](https://img.shields.io/github/go-mod/go-version/sagar-shirwalkar/goboilr?style=flat-square&logo=go&color=%2300ADD8)
-![License](https://img.shields.io/badge/license-MIT-blue.svg)
+![Go Version](https://img.shields.io/github/go-mod/go-version/sagar-shirwalkar/goloom?style=flat-square&logo=go&color=%2300ADD8)
+[![Go Report Card](https://goreportcard.com/badge/github.com/sagar-shirwalkar/goloom?style=flat-square)](https://goreportcard.com/report/github.com/sagar-shirwalkar/goloom)
+[![Coverage](https://img.shields.io/badge/coverage-77%25-b8d323?style=flat-square&label=Coverage)](https://pkg.go.dev/github.com/sagar-shirwalkar/goloom)
+[![GitHub tag](https://img.shields.io/github/tag/sagar-shirwalkar/goloom?include_prereleases=&sort=semver&color=fbd12b&style=flat-square&label=Tag)](https://github.com/sagar-shirwalkar/goloom/releases/)
+![GitHub code size](https://img.shields.io/github/languages/code-size/sagar-shirwalkar/goloom?style=flat-square&label=Code%20Size)
+[![Issues](https://img.shields.io/github/issues/sagar-shirwalkar/goloom?style=flat-square&color=21ca26&label=Issues)](https://github.com/sagar-shirwalkar/goloom/issues)
+[![License](https://img.shields.io/github/license/sagar-shirwalkar/goloom?style=flat-square&color=bd2bfb&label=License)](#license)
 
 **GoLoom** is a schema-first code generator for Go. It "weaves" language-agnostic JSON definitions into clean, formatted Go structs and interfaces.
 
@@ -9,12 +14,13 @@ It is designed to be versatile: use it to generate standard public DTOs for your
 
 ## Features
 
-*   **Schema-First Design:** Define your data models in simple JSON files.
-*   **Zero Dependencies:** Built entirely with the standard library (`encoding/json`, `text/template`, `go/format`).
-*   **Dual Mode:**
-    *   **Standard Mode:** Generates public structs with JSON tags (perfect for APIs).
-    *   **GoBoilr Mode:** Generates private fields with `gen` tags and constructor comments (perfect for Domain Logic).
-*   **Advanced Features:** Supports struct embedding, interface generation, and custom imports.
+* **Schema-First Design:** Define your data models in simple JSON files.
+* **Zero Dependencies:** Built entirely with the standard library (`encoding/json`, `text/template`, `go/format`).
+* **Dual Mode:**
+  * **Standard Mode:** Generates public structs with JSON tags (perfect for APIs).
+  * **GoBoilr Mode:** 
+  Generates private fields with `gen` tags and constructor comments (perfect for Domain Logic).
+* **Advanced Features:** Supports struct embedding, interface generation, and custom imports.
 
 ## Installation
 
@@ -69,6 +75,8 @@ type UserResponse struct {
 ### 2. GoBoilr Mode (Domain Logic)
 
 Use GoLoom to prepare files for **GoBoilr**. By adding `goboilr` tags, GoLoom automatically privatizes the fields to ensure encapsulation and adds the necessary tags/comments.
+
+[![sagar-shirwalkar - goboilr](https://img.shields.io/static/v1?label=sagar-shirwalkar&message=GoBoilr&color=fbd12b&logo=github&style=flat-square)](https://github.com/sagar-shirwalkar/goboilr "Go to GitHub repo")
 
 Input (`domain_schema.json`):
 
@@ -152,6 +160,10 @@ The root object of your JSON file.
 | `json_name` | `string` | The value for the `json:"..."` tag. |
 | `goboilr` | `[]string` | Tags for GoBoilr (e.g., `["get", "set"]`). **Side effect:** Forces field to be lowercase (private). |
 | `private` | `bool` | If true, forces field to be lowercase (private) even without GoBoilr tags. |
+
+## Documentation
+
+[![view - Documentation](https://img.shields.io/badge/view-Documentation-fbd12b?style=for-the-badge)](/docs/ "Go to project documentation")
 
 ## License
 
